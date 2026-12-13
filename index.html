@@ -1,0 +1,106 @@
+<title>Muktir Gaan</title>
+<!-- Self-hosted version: YouTube players load on click via youtube-nocookie.com. Upload this file to your own hosting; it will not play inside the Claude artifact viewer. -->
+<meta name="claude:search" content="A searchable archive of songs from the 1971 Bangladesh Liberation War: Swadhin Bangla Betar Kendra broadcasts, Tagore and Nazrul songs, and international tributes like the Concert for Bangladesh. Filter by type, search by title or artist, and open each song on YouTube. Also known as songs of the liberation war, muktijuddher gaan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: masthead with a 1971 timeline strip, sticky filter bar, then a two-column list of song entries */
+:root{--bg:#f6f3ee;--fg:#1d1a17;--muted:#6a625a;--line:#ded7cc;--card:#fffdf9;--red:#b3261e;--green:#0b6b4a;--chip:#ebe5da;
+--display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif;--bn:'Hind Siliguri','Inter',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120f;--fg:#efe9df;--muted:#a39a8d;--line:#2f2a24;--card:#1c1914;--red:#ec6a5e;--green:#4fc08f;--chip:#2a251f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14120f;--fg:#efe9df;--muted:#a39a8d;--line:#2f2a24;--card:#1c1914;--red:#ec6a5e;--green:#4fc08f;--chip:#2a251f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1040px;margin:0 auto}
+header{padding-block:40px 24px;border-bottom:1px solid var(--line)}
+.bn{font-family:var(--bn);color:var(--red);font-size:18px;font-weight:600;letter-spacing:.02em}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,8vw,4.8rem);line-height:1;margin:6px 0 14px;text-wrap:balance}
+header p{max-width:62ch;color:var(--muted);margin:0}
+.timeline{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:13px;font-variant-numeric:tabular-nums}
+.timeline b{color:var(--green);font-weight:600;margin-right:6px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:14px;border-bottom:1px solid var(--line);z-index:5;display:flex;flex-direction:column;gap:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.count{font-size:13px;color:var(--muted)}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-block:22px 40px}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+.song{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.song h2{font-family:var(--display);font-size:1.2rem;line-height:1.25;margin:0;font-weight:600}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--red);font-weight:600}
+.meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px}
+.meta dt{color:var(--muted)}.meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.song p{margin:0;font-size:14px;color:var(--muted)}
+.player{aspect-ratio:16/9;width:100%;border:0;border-radius:4px;background:#000}.play{font:inherit;font-size:14px;font-weight:600;padding:9px 12px;border-radius:6px;border:1px solid var(--green);background:var(--green);color:var(--bg);cursor:pointer;align-self:flex-start}.play:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.song a{margin-top:auto;align-self:flex-start;color:var(--green);font-weight:600;text-decoration:none;font-size:14px}
+.song a:hover{text-decoration:underline}
+.empty{grid-column:1/-1;color:var(--muted);padding:30px 0}
+footer{border-top:1px solid var(--line);padding-block:24px 48px;color:var(--muted);font-size:13px;max-width:70ch}
+</style>
+<div class="wrap">
+<header>
+<div class="bn">মুক্তির গান</div>
+<h1>Muktir Gaan</h1>
+<p>Songs of the 1971 Bangladesh Liberation War: the broadcasts of Swadhin Bangla Betar Kendra, the Tagore and Nazrul songs people risked their lives to hear, and the tributes the world sent back. Press play on a song to hear it here, or open it on YouTube.</p>
+<div class="timeline">
+<span><b>26 Mar 1971</b>Radio call from Chittagong</span>
+<span><b>25 May 1971</b>Mujibnagar phase begins, Amar Sonar Bangla first</span>
+<span><b>1 Aug 1971</b>Concert for Bangladesh</span>
+<span><b>16 Dec 1971</b>Victory Day</span>
+</div>
+</header>
+<div class="bar">
+<input type="search" id="q" placeholder="Search title, lyricist, singer" aria-label="Search songs">
+<div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+<div class="count" id="count" aria-live="polite"></div>
+</div>
+<main id="list"></main>
+<footer>Compiled from The Daily Star, Dhaka Tribune, Wikipedia, BSS and other published accounts. This is a selection, not a complete catalogue, and credits for some songs vary between sources, so entries show only what the sources agree on. Lyrics are not reproduced here.</footer>
+</div>
+<script>
+const S=[
+{t:"Joy Bangla, Banglar Joy",v:"KoSQKZ9qQjc",c:"Broadcast",w:"Gazi Mazharul Anwar",m:"Anwar Parvez",s:"Shahnaz Rahmatullah, Abdul Jabbar",y:"1970",n:"Written for the film Joy Bangla and released by Dacca Records. It opened the broadcasts of Swadhin Bangla Betar Kendra and was ranked 13th in a BBC Bengali poll of the greatest Bengali songs."},
+{t:"Amar Sonar Bangla",v:"XaKA3OLWXrQ",c:"Tagore",w:"Rabindranath Tagore",y:"1905",n:"The first song aired when Swadhin Bangla Betar Kendra began its Mujibnagar phase on 25 May 1971. It is now the national anthem."},
+{t:"Purbo Digante Shurjo Utheche",v:"_tj47i5fIPA",c:"Broadcast",w:"Govinda Haldar",m:"Samar Das",n:"One of the best known songs of the war, called a song of battle."},
+{t:"Mora Ekti Phulke Bachabo Bole",v:"3U-NfpJFXic",c:"Broadcast",w:"Govinda Haldar",m:"Apel Mahmud",s:"Abdul Jabbar",n:"Govinda Haldar was the Indian lyricist behind many Betar songs, and his name was left off the credits for years because of a rule against foreign contributors."},
+{t:"Shona Shona Shona Lokey Bole Shona",v:"TfWC5_cj1fY",c:"Broadcast",w:"Abdul Latif",n:"Among the earliest songs broadcast by the radio. Its refrain asks what is purer than the soil of Bangladesh."},
+{t:"Rakte Jodi Phote Jibaner Phul Phutuk Na",c:"Wartime",w:"Syed Shamsul Huda",n:"Named in The Daily Star's survey of songs of liberation."},
+{t:"Janatar Shongram Cholbe",c:"Wartime",n:"A song of the people's struggle that kept hope up during the war."},
+{t:"Banglar Hindu, Banglar Bouddho, Banglar Khrishtan, Banglar Mussulman",c:"Wartime",n:"Better known as Amra Shobai Bangali. A song of shared identity across religions."},
+{t:"Banglar Mati Banglar Jol",c:"Tagore",w:"Rabindranath Tagore",n:"Tagore song that became part of the repertoire of the 1971 movement."},
+{t:"O Amar Desher Mati",c:"Tagore",w:"Rabindranath Tagore",n:"Tagore song heard through March 1971 and after, on the radio and in refugee camps."},
+{t:"Chal Chal Chal",c:"Nazrul",w:"Kazi Nazrul Islam",n:"Nazrul's marching song. Singers like Shaheen Samad performed his awakening songs in refugee camps and battle bases."},
+{t:"Karar Oi Louho Kopat",c:"Nazrul",w:"Kazi Nazrul Islam",n:"A Nazrul song banned by the occupation forces and sung throughout the resistance."},
+{t:"Dhono Dhanye Pushpe Bhara",c:"Wartime",w:"D. L. Roy",n:"Played again and again by Radio Pakistan Dhaka in March 1971 and later by Swadhin Bangla Betar Kendra."},
+{t:"Jonmo Amar Dhonno Holo Maa-go",c:"Wartime",n:"Listed with Muktiro Mondiro Shopano Tole as songs listeners never forgot."},
+{t:"Muktiro Mondiro Shopano Tole",c:"Wartime",n:"A song of sacrifice and the temple of freedom."},
+{t:"Nongor Tolo Tolo",c:"Wartime",n:"A song of the sea and ship setting out, from the wartime repertoire."},
+{t:"Joi Joi Nobojat Bangladesh",c:"Wartime",n:"Celebrates the newborn nation."},
+{t:"Badh Bhenge Dao",c:"Wartime",n:"A call to break the dam."},
+{t:"Oi Pohailo Timir Ratri",c:"Wartime",n:"The dark night is over, the dawn has come."},
+{t:"Durgomogiri Kantar Moru",c:"Nazrul",w:"Kazi Nazrul Islam",n:"A Nazrul song of impassable mountains and deserts to be crossed."},
+{t:"Banglar Gaan Banglar Praan",c:"Wartime",n:"A song that says the soul of Bangladesh lives in its music."},
+{t:"Ami Banglay Gaan Gai",c:"After the war",n:"Became famous after the war and still belongs on any liberation playlist."},
+{t:"Shob Kota Janala",c:"After the war",n:"Became famous after the war and is remembered with the songs of 1971."},
+{t:"Bangla Desh",v:"FIwCNpmZ10M",c:"International",w:"George Harrison",y:"1971",n:"Charity single recorded 4 and 5 July 1971 and released that month, days before the Concert for Bangladesh. Harrison closed both concerts with it."},
+{t:"The Concert for Bangladesh",v:"Tby39qh9Lts",c:"International",w:"George Harrison and Ravi Shankar",y:"1971",n:"Two benefit shows at Madison Square Garden on 1 August 1971 with Harrison, Shankar, Bob Dylan, Ringo Starr, Leon Russell and others. The triple album came out in December 1971."},
+{t:"Bangla Dhun",v:"thdqmv4zIr8",c:"International",w:"Ravi Shankar",s:"Ravi Shankar, Ali Akbar Khan, Alla Rakha, Kamala Chakravarti",y:"1971",n:"The raga that opened the Concert for Bangladesh."},
+{t:"Joi Bangla (EP)",c:"International",w:"Ravi Shankar",s:"Ravi Shankar, Ali Akbar Khan, Alla Rakha",y:"1971",n:"Benefit EP produced by George Harrison to raise funds and awareness."},
+{t:"The Song of Bangladesh",v:"bpqYFA-fz28",c:"International",w:"Joan Baez",y:"1972",n:"Joan Baez wrote it about the 25 March 1971 crackdown on sleeping students at Dhaka University."},
+{t:"September on Jessore Road",c:"International",w:"Allen Ginsberg",y:"1971",n:"The poet's response to the refugee crisis on the road from Jessore."},
+{t:"Muktir Gaan (film soundtrack)",c:"Film",w:"Tareque and Catherine Masud",y:"1995",n:"Documentary about the role of music and cultural identity in the war, built on rare 1971 footage."}
+];
+const cats=["All",...new Set(S.map(x=>x.c))];let cur="All";
+const $=id=>document.getElementById(id);
+function chips(){$("chips").innerHTML="";cats.forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",c===cur);b.onclick=()=>{cur=c;chips();render()};$("chips").append(b)})}
+function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function row(k,v){return v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:""}
+function render(){const q=$("q").value.trim().toLowerCase();
+const r=S.filter(x=>(cur==="All"||x.c===cur)&&(!q||[x.t,x.w,x.m,x.s,x.n,x.c].join(" ").toLowerCase().includes(q)));
+$("count").textContent=r.length+" of "+S.length+" songs";
+$("list").innerHTML=r.length?r.map(x=>`<article class="song"><span class="tag">${esc(x.c)}${x.y?" · "+x.y:""}</span><h2>${esc(x.t)}</h2><dl class="meta">${row("Words",x.w)}${row("Music",x.m)}${row("Voice",x.s)}</dl><p>${esc(x.n)}</p>${x.v?`<div class="slot"><button class="play" data-v="${x.v}" aria-label="Play ${esc(x.t)}">▶ Play here</button></div><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${x.v}">Open on YouTube ↗</a>`:`<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.t+" "+(x.s||x.w||"")+" Bangladesh 1971")}">Find on YouTube ↗</a>`}</article>`).join(""):'<p class="empty">No songs match. Try a shorter search.</p>'}
+$("list").addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const f=document.createElement("iframe");f.className="player";f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.v+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.title=b.getAttribute("aria-label");b.replaceWith(f)});
+$("q").addEventListener("input",render);chips();render();
+</script>
