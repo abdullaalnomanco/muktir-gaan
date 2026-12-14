@@ -1,290 +1,239 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muktir Gaan</title>
-<meta name="description" content="Songs of the 1971 Bangladesh Liberation War, played on a 1970s cassette deck. Victory Day, 16 December.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Special+Elite&family=Permanent+Marker&family=Hind+Siliguri:wght@500;700&display=swap">
+<title>মুক্তির গান</title>
+<meta name="description" content="১৯৭১ সালের মুক্তিযুদ্ধের গান। ক্যাসেট প্লেয়ারে শুনুন। বিজয় দিবস, ১৬ ডিসেম্বর।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Baloo+Da+2:wght@500;700;800&family=Noto+Sans+Bengali:wght@400;500;700&display=swap">
 <style>
-/* Layout: walnut-panelled hi-fi cabinet. Top: Victory Day plate. Then the deck (now playing). Then a rack of cassettes. */
+/* Layout: hero with the Smriti Soudho at sunrise, a sticky tuner bar, a rack of cassettes, and a bottom-docked player. */
 :root{
-  --wood:#0a2a1d; --wood2:#0f3f2c; --grain:#165a3f;
-  --metal:#c9c2b3; --metal-d:#8f887b; --metal-l:#e9e4d8;
-  --cream:#efe4c9; --ink:#2a1d14; --shell:#17110d; --brown:#3b2a21;
-  --green:#0f7a54; --red:#d23a2f; --amber:#ff6b5e; --gold:#ffd9a0; --text:#f1e8d4; --muted:#bcd3c4;
-  --display:'Alfa Slab One','Rockwell',Georgia,serif;
-  --type:'Special Elite','Courier New',monospace;
-  --hand:'Permanent Marker','Comic Sans MS',cursive;
-  --bn:'Hind Siliguri','Noto Sans Bengali',sans-serif;
-  --body:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#082a1d; --bg2:#0d3a29; --panel:#0c1f17; --line:#1f5a42;
+  --green:#0f7a54; --red:#d23a2f; --red-l:#ff6b5e;
+  --cream:#f3e8cb; --ink:#241a12; --text:#f3ead6; --muted:#b4cfbf; --gold:#ffd9a0;
+  --title:'Galada','Baloo Da 2','Noto Sans Bengali',serif;
+  --head:'Baloo Da 2','Noto Sans Bengali',system-ui,sans-serif;
+  --body:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{position:relative;overflow-x:hidden;margin:0;background:var(--wood);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.5;
-  background-image:
-   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='.35'/></svg>"),
-   repeating-linear-gradient(90deg,rgba(190,255,215,.03) 0 2px,transparent 2px 9px,rgba(0,0,0,.18) 9px 10px,transparent 10px 23px),
-   linear-gradient(180deg,var(--wood2),var(--wood));
-  padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1100px;margin:0 auto;padding-block:clamp(230px,29vw,390px) 56px;position:relative;z-index:1}
-.bgart{position:absolute;top:0;left:0;right:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;justify-content:center}
-.bgart svg{width:max(1100px,100vw);height:auto;flex:none}
-@media(max-width:760px){.bgart svg{width:175vw}.wrap{padding-top:250px}}
+body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg) 700px,#061f15);background-color:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+body.docked{padding-bottom:300px}
 a{color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto}
 
-/* Victory Day plate */
-.plate{position:relative;border-bottom:6px solid var(--red);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center;
-  background:linear-gradient(180deg,var(--metal-l),var(--metal) 40%,var(--metal-d));color:var(--ink);
-  border-radius:10px;padding:22px 28px;box-shadow:0 2px 0 #fff6 inset,0 -3px 0 #0003 inset,0 14px 30px #000a}
-.plate::before,.plate::after,.screw{content:"";position:absolute;width:11px;height:11px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#9a9386 55%,#5b564d);box-shadow:0 1px 1px #0008}
-.plate::before{left:10px;top:10px}.plate::after{right:10px;top:10px}
-.flag{width:96px;aspect-ratio:10/6;background:var(--green);border-radius:3px;position:relative;box-shadow:0 2px 6px #0006,0 0 0 3px #f6f1e4}
+/* Hero */
+.hero{position:relative;text-align:center;padding-top:20px;overflow:hidden}
+.art{display:block;width:min(1100px,100%);margin:0 auto;height:auto;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(max-width:760px){.art{width:150%;margin-left:-25%;max-width:none}}
+.hero-text{margin-top:-130px;position:relative}
+@media(max-width:760px){.hero-text{margin-top:-60px}}
+.chip-date{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff6e8;font-family:var(--head);font-weight:700;font-size:15px;padding:4px 16px;border-radius:999px;box-shadow:0 4px 14px #0007}
+.flag{width:26px;aspect-ratio:10/6;background:var(--green);border-radius:2px;position:relative;box-shadow:0 0 0 2px #f6f1e4}
 .flag::after{content:"";position:absolute;left:44%;top:50%;width:46%;aspect-ratio:1;border-radius:50%;background:var(--red);transform:translate(-50%,-50%)}
-.plate h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,6.4vw,4.2rem);line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
-.plate .bn{font-family:var(--bn);font-weight:700;color:var(--red);font-size:clamp(1.1rem,2.6vw,1.5rem);margin:0 0 4px}
-.plate p.sub{font-family:var(--type);margin:8px 0 0;font-size:14px;max-width:56ch}
-.date{font-family:var(--type);text-align:center;background:var(--ink);color:var(--cream);border-radius:6px;padding:10px 16px;min-width:150px;box-shadow:0 2px 0 #fff3 inset,0 0 0 2px #0006}
-.date .d{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--amber)}
-.date .m{letter-spacing:.2em;text-transform:uppercase;font-size:13px}
-.date .c{display:block;margin-top:6px;font-size:12px;color:var(--cream);border-top:1px dashed #efe4c966;padding-top:6px}
-@media(max-width:760px){.plate{grid-template-columns:1fr;text-align:left}.flag{width:76px}.date{justify-self:start}}
+h1{font-family:var(--title);font-weight:400;font-size:clamp(3.4rem,11vw,7rem);line-height:1.15;margin:8px 0 0;color:var(--cream);text-shadow:0 4px 0 #0007,0 0 36px #d23a2f55}
+.lead{font-size:clamp(16px,2.4vw,19px);max-width:44rem;margin:6px auto 0;color:var(--muted);text-wrap:balance}
+.countdown{display:inline-block;margin-top:16px;font-family:var(--head);font-weight:700;font-size:17px;color:var(--gold);border:2px solid var(--line);border-radius:10px;padding:6px 18px;background:#0a2519}
 
-/* Deck */
-.deck{margin-top:26px;border-top:6px solid var(--green);background:linear-gradient(180deg,#d6d0c2,var(--metal) 30%,var(--metal-d));color:var(--ink);border-radius:12px;padding:20px;position:relative;
-  box-shadow:0 2px 0 #fff7 inset,0 -4px 0 #0003 inset,0 18px 36px #000b;
-  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px),linear-gradient(180deg,#d6d0c2,var(--metal) 30%,var(--metal-d))}
-.deck-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
-@media(max-width:860px){.deck-top{grid-template-columns:1fr}}
-.bay{background:#0d0907;border-radius:8px;padding:14px;box-shadow:0 0 0 3px #6d675c,0 0 0 5px #00000055,inset 0 6px 18px #000}
-.cassette{position:relative;background:#241a14;border-radius:8px;padding:10px;border:1px solid #4a382c;aspect-ratio:1.62;max-height:230px;width:100%;max-width:370px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.cassette .lab{background:var(--cream);color:var(--ink);border-radius:4px;padding:6px 10px;min-height:56px;border-top:6px solid var(--red)}
-.cassette .lab b{font-family:var(--hand);font-weight:400;font-size:clamp(14px,2.4vw,19px);display:block;line-height:1.15;overflow-wrap:anywhere}
-.cassette .lab i{font-family:var(--type);font-size:11px;font-style:normal;color:#5b4a3a}
-.win{flex:1;min-height:0;background:#0a0706;border-radius:40px/50%;border:2px solid #4a382c;display:flex;align-items:center;justify-content:space-around;padding:0 14px;position:relative}
-.win::before{content:"";position:absolute;left:24%;right:24%;top:50%;height:3px;background:#5a3b26;transform:translateY(-50%)}
-.reel{width:clamp(34px,7vw,48px);aspect-ratio:1;border-radius:50%;position:relative;flex:none;
-  background:radial-gradient(circle,#0b0705 0 26%,transparent 27%),conic-gradient(from 0deg,#e9e0cb 0 12%,#2a1d14 0 17%,#e9e0cb 0 29%,#2a1d14 0 34%,#e9e0cb 0 46%,#2a1d14 0 51%,#e9e0cb 0 63%,#2a1d14 0 68%,#e9e0cb 0 80%,#2a1d14 0 85%,#e9e0cb 0 97%,#2a1d14 0);
-  box-shadow:0 0 0 4px #1c130e,0 0 0 5px #5a4535}
-.on .reel{animation:spin 2.2s linear infinite}
-.on .reel:last-child{animation-duration:1.7s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.meters{display:flex;flex-direction:column;gap:12px}
-.vu{background:linear-gradient(180deg,#f3e6bf,#e2cf98);border-radius:6px;height:92px;position:relative;overflow:hidden;box-shadow:0 0 0 3px #4d473e,inset 0 0 14px #7a5f2a88}
-.vu::before{content:"";position:absolute;left:10%;right:10%;top:16px;height:70px;border-radius:50% 50% 0 0;border:2px dotted #2a1d1488;border-bottom:0}
-.vu .red{position:absolute;right:11%;top:22px;width:22%;height:60px;border-right:6px solid var(--red);border-radius:0 80% 0 0;opacity:.8}
-.vu span{position:absolute;left:12px;top:6px;font-family:var(--type);font-size:11px;letter-spacing:.12em;color:#4a3a2a}
-.needle{position:absolute;left:50%;bottom:-6px;width:2px;height:78px;background:#1a0f0a;transform-origin:bottom center;transform:rotate(-48deg);transition:transform .6s}
-.needle::after{content:"";position:absolute;left:-7px;bottom:-8px;width:16px;height:16px;border-radius:50%;background:#1a0f0a}
-.on .needle{animation:vu 1.3s ease-in-out infinite alternate}
-.on .vu:nth-child(2) .needle{animation-duration:1.9s;animation-delay:-.6s}
-@keyframes vu{0%{transform:rotate(-40deg)}35%{transform:rotate(-6deg)}60%{transform:rotate(-22deg)}100%{transform:rotate(26deg)}}
-.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
-.key{font:inherit;font-family:var(--type);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer;
-  background:linear-gradient(180deg,#f4f0e6,#b9b2a3);border:0;border-radius:5px;padding:12px 18px;box-shadow:0 5px 0 #6b655a,0 8px 10px #0006;transition:transform .08s,box-shadow .08s;text-decoration:none;display:inline-block}
-.key:active{transform:translateY(4px);box-shadow:0 1px 0 #6b655a,0 2px 4px #0006}
-.key.rec{background:linear-gradient(180deg,#e9594d,#a8261d);color:#fff6e8;box-shadow:0 5px 0 #5c130e,0 8px 10px #0006}
-.screen{margin-top:16px;display:none;background:#000;border-radius:10px;padding:8px;box-shadow:0 0 0 3px #6d675c,0 8px 18px #0008}
-.screen.show{display:block}
-.screen iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:4px;background:#000}
-.hint{font-family:var(--type);font-size:13px;margin:12px 0 0;color:#3b2f22}
-
-/* Tuner (search) and tape type selector */
-.tuner{margin-top:30px;display:flex;flex-direction:column;gap:14px}
-.dial{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#e9dfc6,#cdbf9c);color:var(--ink);border-radius:8px;padding:10px 14px;box-shadow:0 0 0 3px #00000044,0 6px 14px #0007}
-.dial label{font-family:var(--type);letter-spacing:.14em;text-transform:uppercase;font-size:12px;white-space:nowrap}
-.dial input{flex:1;min-width:0;font:inherit;font-family:var(--type);font-size:16px;background:#fbf4de;color:var(--ink);border:0;border-bottom:3px double #7a5f2a;padding:6px 8px;border-radius:2px}
-.types{display:flex;flex-wrap:wrap;gap:8px}
-.type{font-family:var(--type);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--cream);background:#0c3224;border:2px solid #2f7a58;border-radius:4px;padding:7px 12px;cursor:pointer}
-.type[aria-pressed=true]{background:var(--red);color:#fff6e8;border-color:#ff8a7d;box-shadow:0 0 14px #d23a2f99}
-.count{font-family:var(--type);color:var(--muted);font-size:13px}
+/* Sticky tuner bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:30px -16px 0;padding:12px 16px;background:rgba(8,38,27,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.search{display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);border-radius:12px;padding:4px 14px}
+.search svg{flex:none;width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2.2}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;padding:9px 0}
+.search input::placeholder{color:#7b6a55}
+.search input:focus-visible{outline:0}
+.search:focus-within{box-shadow:0 0 0 3px var(--red-l)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chip{flex:none;font:inherit;font-family:var(--head);font-weight:700;font-size:15px;color:var(--cream);background:#0f3a29;border:2px solid var(--line);border-radius:999px;padding:2px 16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red-l);color:#fff}
+.count{font-size:14px;color:var(--muted);margin:14px 0 0}
 
 /* Cassette rack */
-.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 22px;margin-top:20px}
-.tape{display:flex;flex-direction:column;gap:10px;min-width:0}
-.shell{background:var(--shell);border-radius:10px;padding:10px;box-shadow:0 0 0 1px #4a382c,0 10px 18px #000a,inset 0 1px 0 #fff2;display:flex;flex-direction:column;gap:8px;position:relative;border-bottom:10px solid #0b0806}
-.shell .lab{background:var(--cream);color:var(--ink);border-radius:4px;padding:8px 12px 10px;border-top:8px solid var(--c,var(--red));min-height:92px}
-.shell .lab small{font-family:var(--type);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6a5a47;display:flex;justify-content:space-between;gap:8px}
-.shell .lab h2{font-family:var(--hand);font-weight:400;font-size:1.15rem;line-height:1.2;margin:4px 0 4px;overflow-wrap:anywhere}
-.shell .lab p{font-family:var(--type);font-size:12px;margin:0;color:#4a3a2a;overflow-wrap:anywhere}
-.shell .win{height:56px;flex:none}
-.shell .reel{width:38px}
-.tape.cur .shell{box-shadow:0 0 0 2px var(--amber),0 0 26px #d23a2f99,0 10px 18px #000a}
-.tape.cur .reel{animation:spin 2.2s linear infinite}
-.note{font-size:13.5px;color:var(--muted);margin:0;padding:0 4px;min-height:3.9em}
-.act{padding:0 4px}
-.act .key{padding:9px 14px;font-size:13px}
-.act .alt{font-family:var(--type);font-size:13px;margin-left:12px}
-.empty{grid-column:1/-1;font-family:var(--type);color:var(--muted);padding:30px 0}
-footer{margin-top:50px;border-top:1px dashed #2f7a58;padding-top:20px;font-family:var(--type);font-size:13px;color:var(--muted);max-width:74ch}
-@media(prefers-reduced-motion:reduce){.on .reel,.tape.cur .reel,.on .needle{animation:none}}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:30px 24px;padding-block:18px 56px}
+.tape{display:flex;flex-direction:column;gap:12px;min-width:0}
+.shell{background:var(--panel);border-radius:14px;padding:12px;border:1px solid #2a6a4f;box-shadow:0 12px 22px #0008,inset 0 1px 0 #ffffff14;display:flex;flex-direction:column;gap:10px}
+.lab{background:var(--cream);color:var(--ink);border-radius:6px;border-top:8px solid var(--c,var(--red));padding:8px 14px 12px;min-height:128px}
+.lab small{display:flex;justify-content:space-between;gap:8px;font-family:var(--head);font-weight:700;font-size:13px;color:#7a2e26}
+.lab h2{font-family:var(--head);font-weight:800;font-size:1.28rem;line-height:1.35;margin:2px 0 4px}
+.lab p{font-size:13.5px;line-height:1.55;margin:0;color:#4b3b2c}
+.win{height:56px;background:#050d09;border-radius:28px;border:2px solid #25594431;display:flex;align-items:center;justify-content:space-around;padding:0 28px;position:relative}
+.win::before{content:"";position:absolute;left:30%;right:30%;top:50%;height:3px;background:#6a4a30;transform:translateY(-50%)}
+.reel{width:38px;aspect-ratio:1;border-radius:50%;flex:none;
+  background:radial-gradient(circle,#050d09 0 26%,transparent 27%),conic-gradient(#efe6d0 0 12%,#1a2a22 0 17%,#efe6d0 0 29%,#1a2a22 0 34%,#efe6d0 0 46%,#1a2a22 0 51%,#efe6d0 0 63%,#1a2a22 0 68%,#efe6d0 0 80%,#1a2a22 0 85%,#efe6d0 0 97%,#1a2a22 0);
+  box-shadow:0 0 0 4px #0e1c15,0 0 0 5px #2e6b52}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tape.cur .reel,.dock .reel{animation:spin 2.2s linear infinite}
+.tape.cur .shell{border-color:var(--red-l);box-shadow:0 0 0 2px var(--red-l),0 0 30px #d23a2f88,0 12px 22px #0008}
+.note{font-size:14.5px;line-height:1.75;color:var(--muted);margin:0;padding:0 4px;min-height:5em}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:0 4px}
+.btn{font:inherit;font-family:var(--head);font-weight:700;font-size:16px;color:#fff6e8;background:var(--red);border:0;border-radius:999px;padding:4px 20px;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 #7d1f18;transition:transform .08s,box-shadow .08s;display:inline-block}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7d1f18}
+.btn.ghost{background:#0f3a29;border:2px solid var(--line);box-shadow:none;color:var(--cream)}
+.alt{font-size:14px}
+.empty{grid-column:1/-1;color:var(--muted);padding:30px 0;text-align:center}
+
+footer{border-top:2px dashed var(--line);padding-block:24px 60px;color:var(--muted);font-size:14px;max-width:60rem}
+
+/* Docked player */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#071810;border-top:4px solid var(--red);box-shadow:0 -12px 30px #000a;display:none;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+.dock.show{display:block}
+.dock-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:clamp(190px,36vw,360px) minmax(0,1fr);gap:16px;align-items:center}
+.screen{background:#000;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px var(--line)}
+.screen iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.now{display:flex;gap:12px;align-items:center;min-width:0}
+.mini{display:flex;gap:8px;flex:none;background:#050d09;border-radius:20px;padding:8px 12px}
+.mini .reel{width:26px}
+.now b{font-family:var(--head);font-weight:800;font-size:1.15rem;line-height:1.3;display:block;overflow-wrap:anywhere}
+.now small{color:var(--muted);font-size:13px}
+.dock-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+@media(max-width:600px){.mini{display:none}.dock-btns .btn{padding:2px 14px;font-size:14px}body.docked{padding-bottom:260px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.tape.cur .reel,.dock .reel{animation:none}}
 </style>
 </head>
 <body>
-<div class="bgart" aria-hidden="true">
-<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a1d" stop-opacity="0"/><stop offset="1" stop-color="#145c40" stop-opacity=".55"/></linearGradient>
-    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a28"/><stop offset="1" stop-color="#071d14"/></linearGradient>
-  </defs>
-  <rect x="0" y="120" width="1200" height="400" fill="url(#sky)"/>
-  <!-- rising sun, as on the flag -->
-  <circle cx="600" cy="330" r="235" fill="#d23a2f" opacity=".55"/>
-  <circle cx="600" cy="330" r="235" fill="none" stroke="#ff8a7d" stroke-opacity=".35" stroke-width="3"/>
-  <!-- far trees -->
-  <g fill="#0b3325" opacity=".9">
-    <ellipse cx="150" cy="500" rx="130" ry="46"/><ellipse cx="300" cy="510" rx="110" ry="36"/>
-    <ellipse cx="900" cy="510" rx="110" ry="36"/><ellipse cx="1060" cy="500" rx="140" ry="48"/>
-  </g>
-  <!-- Smriti Soudho, stylised: seven folded triangular pillars, tallest in the middle -->
-  <g stroke="#06180f" stroke-width="2" stroke-linejoin="round">
-    <polygon points="395,522 455,330 475,330 475,522" fill="#103f2c"/>
-    <polygon points="805,522 745,330 725,330 725,522" fill="#103f2c"/>
-    <polygon points="450,522 505,250 535,250 535,522" fill="#14543a"/>
-    <polygon points="750,522 695,250 665,250 665,522" fill="#14543a"/>
-    <polygon points="505,522 555,170 590,170 590,522" fill="#1a6b4a"/>
-    <polygon points="695,522 645,170 610,170 610,522" fill="#1a6b4a"/>
-    <polygon points="560,522 598,70 602,70 640,522" fill="#228a61"/>
-  </g>
-  <!-- light edge on the central spire -->
-  <polygon points="598,70 602,70 640,522 618,522" fill="#2fae7c" opacity=".55"/>
-  <!-- platform and steps -->
-  <g fill="#0a2d20" stroke="#06180f" stroke-width="2">
-    <rect x="360" y="522" width="480" height="14"/><rect x="330" y="536" width="540" height="14"/><rect x="300" y="550" width="600" height="14"/>
-  </g>
-  <rect x="0" y="564" width="1200" height="76" fill="url(#gnd)"/>
-  <!-- reflecting pool -->
-  <g stroke="#2fae7c" stroke-opacity=".35" stroke-width="2" fill="none">
-    <path d="M430 590 H770"/><path d="M470 606 H730"/><path d="M520 622 H680"/>
-  </g>
-</svg></div>
 <div class="wrap">
 
-<section class="plate" aria-label="Victory Day">
-  <div class="flag" role="img" aria-label="Flag of Bangladesh"></div>
-  <div>
-    <p class="bn">মুক্তির গান &nbsp;·&nbsp; ১৬ ডিসেম্বর ১৯৭১</p>
-    <h1>Muktir Gaan</h1>
-    <p class="sub">Songs of the 1971 Liberation War, from the secret radio of Mujibnagar to the world's tributes. Put a tape in and press play.</p>
-  </div>
-  <div class="date" aria-live="polite">
-    <div class="m">Victory Day</div>
-    <div class="d">16 Dec</div>
-    <span class="c" id="countdown"></span>
-  </div>
-</section>
+<header class="hero">
+<svg class="art" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ভোরের সূর্যের সামনে জাতীয় স্মৃতিসৌধ">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="58%" r="50%"><stop offset="0" stop-color="#ff7a58" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a58" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="560" fill="url(#glow)"/>
+  <circle cx="600" cy="300" r="225" fill="#d23a2f"/>
+  <circle cx="600" cy="300" r="225" fill="none" stroke="#ff9d8d" stroke-opacity=".5" stroke-width="3"/>
+  <g fill="none" stroke="#f3e8cb" stroke-opacity=".7" stroke-width="3" stroke-linecap="round">
+    <path d="M250 150q12-14 24 0q12-14 24 0"/><path d="M330 110q9-10 18 0q9-10 18 0"/><path d="M880 130q12-14 24 0q12-14 24 0"/><path d="M960 180q9-10 18 0q9-10 18 0"/>
+  </g>
+  <g fill="#0a3a28"><ellipse cx="140" cy="470" rx="150" ry="52"/><ellipse cx="310" cy="486" rx="120" ry="38"/><ellipse cx="900" cy="486" rx="120" ry="38"/><ellipse cx="1070" cy="470" rx="150" ry="52"/></g>
+  <g fill="#07301f"><ellipse cx="60" cy="500" rx="120" ry="40"/><ellipse cx="1140" cy="500" rx="120" ry="40"/></g>
+  <g stroke="#04140c" stroke-width="2" stroke-linejoin="round">
+    <polygon points="395,480 455,290 475,290 475,480" fill="#0f4a33"/>
+    <polygon points="805,480 745,290 725,290 725,480" fill="#0f4a33"/>
+    <polygon points="450,480 505,215 535,215 535,480" fill="#146041"/>
+    <polygon points="750,480 695,215 665,215 665,480" fill="#146041"/>
+    <polygon points="505,480 555,140 590,140 590,480" fill="#1b7a52"/>
+    <polygon points="695,480 645,140 610,140 610,480" fill="#1b7a52"/>
+    <polygon points="560,480 598,40 602,40 640,480" fill="#26a070"/>
+  </g>
+  <polygon points="598,40 602,40 640,480 618,480" fill="#53d4a0" opacity=".45"/>
+  <g fill="#0a3a28" stroke="#04140c" stroke-width="2"><rect x="365" y="480" width="470" height="12"/><rect x="335" y="492" width="530" height="12"/><rect x="305" y="504" width="590" height="12"/></g>
+  <rect x="0" y="516" width="1200" height="44" fill="#06241a"/>
+  <g stroke="#53d4a0" stroke-opacity=".4" stroke-width="2" fill="none"><path d="M430 530H770"/><path d="M480 544H720"/></g>
+</svg>
+<div class="hero-text">
+  <span class="chip-date"><span class="flag" aria-hidden="true"></span>বিজয় দিবস · ১৬ ডিসেম্বর ১৯৭১</span>
+  <h1>মুক্তির গান</h1>
+  <p class="lead">স্বাধীন বাংলা বেতার কেন্দ্রের গান থেকে বিশ্বজুড়ে ভালোবাসার সুর। এক ক্যাসেট তুলে নিন, চালিয়ে দিন।</p>
+  <div class="countdown" id="countdown" aria-live="polite"></div>
+</div>
+</header>
 
-<section class="deck" id="deck" aria-label="Cassette player">
-  <div class="deck-top">
-    <div class="bay" id="bay">
-      <div class="cassette">
-        <div class="lab" id="lab"><b id="nowTitle">No tape loaded</b><i id="nowMeta">Press play on a cassette below</i></div>
-        <div class="win"><div class="reel"></div><div class="reel"></div></div>
-      </div>
-    </div>
-    <div class="meters" aria-hidden="true">
-      <div class="vu"><span>VU · L</span><div class="red"></div><div class="needle"></div></div>
-      <div class="vu"><span>VU · R</span><div class="red"></div><div class="needle"></div></div>
-    </div>
-  </div>
-  <div class="screen" id="screen"></div>
-  <div class="keys">
-    <button class="key rec" id="eject" type="button">⏏ Eject</button>
-    <a class="key" id="yt" href="#" target="_blank" rel="noopener" hidden>Open on YouTube ↗</a>
-  </div>
-  <p class="hint" id="hint">Cassettes with a play key have a video loaded in the player. The rest link to a YouTube search.</p>
-</section>
-
-<section class="tuner" aria-label="Find a song">
-  <div class="dial"><label for="q">Tune in</label><input type="search" id="q" placeholder="Title, lyricist or singer" autocomplete="off"></div>
-  <div class="types" id="types" role="group" aria-label="Tape type"></div>
-  <div class="count" id="count" aria-live="polite"></div>
-</section>
+<div class="bar">
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <span style="position:absolute;left:-9999px">গান খুঁজুন</span>
+    <input type="search" id="q" placeholder="গানের নাম, গীতিকার বা শিল্পীর নাম লিখুন" autocomplete="off"></label>
+  <div class="chips" id="types" role="group" aria-label="গানের ধরন"></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
 
 <main class="rack" id="rack"></main>
 
-<footer>Compiled from The Daily Star, Dhaka Tribune, Wikipedia, BSS and other published accounts. A selection, not a complete catalogue. Credits are shown only where sources agree. Lyrics are not reproduced. Videos are hosted by YouTube and belong to their uploaders; some may not allow embedding, so use Open on YouTube when a tape will not play.</footer>
+<footer>তথ্য নেওয়া হয়েছে দ্য ডেইলি স্টার, ঢাকা ট্রিবিউন, উইকিপিডিয়া, বিএসএস ও অন্যান্য প্রকাশিত লেখা থেকে। এটি একটি বাছাই করা সংকলন, পূর্ণাঙ্গ তালিকা নয়। সূত্রগুলো যেখানে একমত, শুধু সেখানেই কথা, সুর ও কণ্ঠশিল্পীর নাম দেওয়া হয়েছে। গানের কথা এখানে ছাপা হয়নি। ভিডিওগুলো ইউটিউবে আপলোডকারীদের; কোনোটি এখানে না চললে "ইউটিউবে খুলুন" বোতাম ব্যবহার করুন।</footer>
 </div>
+
+<aside class="dock" id="dock" aria-label="চলমান গান">
+  <div class="dock-in">
+    <div class="screen" id="screen"></div>
+    <div>
+      <div class="now"><div class="mini" aria-hidden="true"><div class="reel"></div><div class="reel"></div></div>
+        <div><b id="nowTitle"></b><small id="nowMeta"></small></div></div>
+      <div class="dock-btns">
+        <a class="btn ghost" id="yt" href="#" target="_blank" rel="noopener">ইউটিউবে খুলুন ↗</a>
+        <button class="btn" id="eject" type="button">⏏ বন্ধ করুন</button>
+      </div>
+      <p class="hint">ছবি কালো থাকলে আপলোডকারী এখানে চালানোর অনুমতি দেননি। "ইউটিউবে খুলুন" চাপুন।</p>
+    </div>
+  </div>
+</aside>
 
 <script>
 const S=[
-{t:"Joy Bangla, Banglar Joy",v:"KoSQKZ9qQjc",c:"Broadcast",w:"Gazi Mazharul Anwar",m:"Anwar Parvez",s:"Shahnaz Rahmatullah, Abdul Jabbar",y:"1970",n:"Written for the film Joy Bangla and released by Dacca Records. It opened the broadcasts of Swadhin Bangla Betar Kendra and ranked 13th in a BBC Bengali poll of the greatest Bengali songs."},
-{t:"Amar Sonar Bangla",v:"XaKA3OLWXrQ",c:"Tagore",w:"Rabindranath Tagore",y:"1905",n:"The first song aired when Swadhin Bangla Betar Kendra began its Mujibnagar phase on 25 May 1971. It is now the national anthem."},
-{t:"Purbo Digante Shurjo Utheche",v:"_tj47i5fIPA",c:"Broadcast",w:"Govinda Haldar",m:"Samar Das",n:"One of the best known songs of the war, called a song of battle."},
-{t:"Mora Ekti Phulke Bachabo Bole",v:"3U-NfpJFXic",c:"Broadcast",w:"Govinda Haldar",m:"Apel Mahmud",s:"Abdul Jabbar",n:"Govinda Haldar was the Indian lyricist behind many Betar songs. His name was left off credits for years because of a rule against foreign contributors."},
-{t:"Shona Shona Shona Lokey Bole Shona",v:"TfWC5_cj1fY",c:"Broadcast",w:"Abdul Latif",n:"Among the earliest songs broadcast by the radio. Its refrain asks what is purer than the soil of Bangladesh."},
-{t:"Rakte Jodi Phote Jibaner Phul Phutuk Na",c:"Wartime",w:"Syed Shamsul Huda",n:"Named in The Daily Star's survey of songs of liberation."},
-{t:"Janatar Shongram Cholbe",c:"Wartime",n:"A song of the people's struggle that kept hope up during the war."},
-{t:"Banglar Hindu, Banglar Bouddho, Banglar Khrishtan, Banglar Mussulman",c:"Wartime",n:"Better known as Amra Shobai Bangali. A song of shared identity across religions."},
-{t:"Banglar Mati Banglar Jol",c:"Tagore",w:"Rabindranath Tagore",n:"Tagore song that became part of the repertoire of the 1971 movement."},
-{t:"O Amar Desher Mati",c:"Tagore",w:"Rabindranath Tagore",n:"Tagore song heard through March 1971 and after, on the radio and in refugee camps."},
-{t:"Chal Chal Chal",c:"Nazrul",w:"Kazi Nazrul Islam",n:"Nazrul's marching song. Singers like Shaheen Samad performed his awakening songs in refugee camps and battle bases."},
-{t:"Karar Oi Louho Kopat",c:"Nazrul",w:"Kazi Nazrul Islam",n:"A Nazrul song banned by the occupation forces and sung throughout the resistance."},
-{t:"Dhono Dhanye Pushpe Bhara",c:"Wartime",w:"D. L. Roy",n:"Played again and again by Radio Pakistan Dhaka in March 1971 and later by Swadhin Bangla Betar Kendra."},
-{t:"Jonmo Amar Dhonno Holo Maa-go",c:"Wartime",n:"Listed with Muktiro Mondiro Shopano Tole as songs listeners never forgot."},
-{t:"Muktiro Mondiro Shopano Tole",c:"Wartime",n:"A song of sacrifice and the temple of freedom."},
-{t:"Nongor Tolo Tolo",c:"Wartime",n:"A song of a ship setting out, from the wartime repertoire."},
-{t:"Joi Joi Nobojat Bangladesh",c:"Wartime",n:"Celebrates the newborn nation."},
-{t:"Badh Bhenge Dao",c:"Wartime",n:"A call to break the dam."},
-{t:"Oi Pohailo Timir Ratri",c:"Wartime",n:"The dark night is over, the dawn has come."},
-{t:"Durgomogiri Kantar Moru",c:"Nazrul",w:"Kazi Nazrul Islam",n:"A Nazrul song of impassable mountains and deserts to be crossed."},
-{t:"Banglar Gaan Banglar Praan",c:"Wartime",n:"A song that says the soul of Bangladesh lives in its music."},
-{t:"Ami Banglay Gaan Gai",c:"After the war",n:"Became famous after the war and still belongs on any liberation playlist."},
-{t:"Shob Kota Janala",c:"After the war",n:"Became famous after the war and is remembered with the songs of 1971."},
-{t:"Bangla Desh",v:"FIwCNpmZ10M",c:"International",w:"George Harrison",y:"1971",n:"Charity single recorded 4 and 5 July 1971 and released that month, days before the Concert for Bangladesh. Harrison closed both concerts with it."},
-{t:"The Concert for Bangladesh",v:"Tby39qh9Lts",c:"International",w:"George Harrison and Ravi Shankar",y:"1971",n:"Two benefit shows at Madison Square Garden on 1 August 1971 with Harrison, Shankar, Bob Dylan, Ringo Starr, Leon Russell and others. The triple album came out in December 1971."},
-{t:"Bangla Dhun",v:"thdqmv4zIr8",c:"International",w:"Ravi Shankar",s:"Ravi Shankar, Ali Akbar Khan, Alla Rakha, Kamala Chakravarti",y:"1971",n:"The raga that opened the Concert for Bangladesh."},
-{t:"Joi Bangla (EP)",c:"International",w:"Ravi Shankar",s:"Ravi Shankar, Ali Akbar Khan, Alla Rakha",y:"1971",n:"Benefit EP produced by George Harrison to raise funds and awareness."},
-{t:"The Song of Bangladesh",v:"bpqYFA-fz28",c:"International",w:"Joan Baez",y:"1972",n:"Joan Baez wrote it about the 25 March 1971 crackdown on sleeping students at Dhaka University."},
-{t:"September on Jessore Road",c:"International",w:"Allen Ginsberg",y:"1971",n:"The poet's response to the refugee crisis on the road from Jessore."},
-{t:"Muktir Gaan (film soundtrack)",c:"Film",w:"Tareque and Catherine Masud",y:"1995",n:"Documentary about the role of music and cultural identity in the war, built on rare 1971 footage."}
+{t:"জয় বাংলা, বাংলার জয়",e:"Joy Bangla Banglar Joy",v:"KoSQKZ9qQjc",c:"বেতার",w:"গাজী মাজহারুল আনোয়ার",m:"আনোয়ার পারভেজ",s:"শাহনাজ রহমতুল্লাহ, আবদুল জব্বার",y:1970,n:"১৯৭০ সালে জয় বাংলা চলচ্চিত্রের জন্য লেখা, ঢাকা রেকর্ডস থেকে প্রকাশিত। স্বাধীন বাংলা বেতার কেন্দ্রের অনুষ্ঠান এই গান দিয়েই শুরু হতো। বিবিসি বাংলার জরিপে সর্বকালের সেরা বাংলা গানের তালিকায় এর অবস্থান ১৩তম।"},
+{t:"আমার সোনার বাংলা",e:"Amar Sonar Bangla",v:"XaKA3OLWXrQ",c:"রবীন্দ্রনাথ",w:"রবীন্দ্রনাথ ঠাকুর",y:1905,n:"১৯৭১ সালের ২৫ মে মুজিবনগর পর্বে স্বাধীন বাংলা বেতার কেন্দ্রের অনুষ্ঠান শুরু হলে সবার আগে প্রচারিত হয় এই গান। এখন এটি আমাদের জাতীয় সংগীত।"},
+{t:"পূর্ব দিগন্তে সূর্য উঠেছে",e:"Purbo Digante Shurjo Utheche",v:"_tj47i5fIPA",c:"বেতার",w:"গোবিন্দ হালদার",m:"সমর দাস",n:"যুদ্ধের সবচেয়ে পরিচিত গানগুলোর একটি। একে সংগ্রামের গান বলা হয়।"},
+{t:"মোরা একটি ফুলকে বাঁচাবো বলে",e:"Mora Ekti Phulke Bachabo Bole",v:"3U-NfpJFXic",c:"বেতার",w:"গোবিন্দ হালদার",m:"আপেল মাহমুদ",s:"আবদুল জব্বার",n:"গোবিন্দ হালদার ছিলেন ভারতের গীতিকার, বেতারের অনেক গানের স্রষ্টা। বিদেশিদের গান লেখার নিয়ম না থাকায় বহু বছর কৃতিত্বের তালিকা থেকে তাঁর নাম বাদ ছিল।"},
+{t:"সোনা সোনা সোনা, লোকে বলে সোনা",e:"Shona Shona Shona Lokey Bole Shona",v:"TfWC5_cj1fY",c:"বেতার",w:"আবদুল লতিফ",n:"বেতারে প্রচারিত একেবারে প্রথম দিকের গানগুলোর একটি। বাংলাদেশের মাটির চেয়ে খাঁটি আর কী আছে, এই প্রশ্নই এর মূল ভাব।"},
+{t:"রক্তে যদি ফোটে জীবনের ফুল ফুটুক না",e:"Rakte Jodi Phote Jibaner Phul Phutuk Na",c:"যুদ্ধের গান",w:"সৈয়দ শামসুল হুদা",n:"দ্য ডেইলি স্টারের মুক্তির গানের সংকলনে এই গানের নাম উল্লেখ আছে।"},
+{t:"জনতার সংগ্রাম চলবেই",e:"Janatar Shongram Cholbe",c:"যুদ্ধের গান",n:"জনগণের সংগ্রামের গান। যুদ্ধের দিনগুলোতে মানুষের মনে আশা জুগিয়েছে।"},
+{t:"বাংলার হিন্দু, বাংলার বৌদ্ধ, বাংলার খ্রিস্টান, বাংলার মুসলমান",e:"Amra Shobai Bangali",c:"যুদ্ধের গান",n:"'আমরা সবাই বাঙালি' নামেই বেশি পরিচিত। ধর্ম-নির্বিশেষে বাঙালির পরিচয়ের গান।"},
+{t:"বাংলার মাটি বাংলার জল",e:"Banglar Mati Banglar Jol",c:"রবীন্দ্রনাথ",w:"রবীন্দ্রনাথ ঠাকুর",n:"রবীন্দ্রনাথের এই গান ১৯৭১-এর আন্দোলনের গানের ভাণ্ডারের অংশ হয়ে ওঠে।"},
+{t:"ও আমার দেশের মাটি",e:"O Amar Desher Mati",c:"রবীন্দ্রনাথ",w:"রবীন্দ্রনাথ ঠাকুর",n:"১৯৭১-এর মার্চ থেকে বেতারে ও শরণার্থী শিবিরে শোনা গেছে রবীন্দ্রনাথের এই গান।"},
+{t:"চল চল চল",e:"Chal Chal Chal",c:"নজরুল",w:"কাজী নজরুল ইসলাম",n:"নজরুলের রণসংগীত। শাহীন সামাদের মতো শিল্পীরা শরণার্থী শিবির ও রণক্ষেত্রের ঘাঁটিতে নজরুলের জাগরণের গান গেয়ে শুনিয়েছেন।"},
+{t:"কারার ঐ লৌহ কপাট",e:"Karar Oi Louho Kopat",c:"নজরুল",w:"কাজী নজরুল ইসলাম",n:"দখলদার বাহিনী নজরুলের এই গান নিষিদ্ধ করেছিল। তবু প্রতিরোধের দিনগুলোতে গাওয়া হয়েছে।"},
+{t:"ধনধান্য পুষ্প ভরা",e:"Dhono Dhanye Pushpe Bhara",c:"যুদ্ধের গান",w:"দ্বিজেন্দ্রলাল রায়",n:"১৯৭১-এর মার্চে ঢাকা বেতার থেকে বারবার প্রচারিত হয়েছে, পরে স্বাধীন বাংলা বেতার কেন্দ্র থেকেও।"},
+{t:"জন্ম আমার ধন্য হলো মাগো",e:"Jonmo Amar Dhonno Holo Maago",c:"যুদ্ধের গান",n:"'মুক্তির মন্দির সোপান তলে'র সঙ্গে একসঙ্গে উল্লেখ করা হয়। শ্রোতারা এই গান ভোলেননি।"},
+{t:"মুক্তির মন্দির সোপান তলে",e:"Muktiro Mondiro Shopano Tole",c:"যুদ্ধের গান",n:"ত্যাগ আর মুক্তির মন্দিরের গান।"},
+{t:"নোঙর তোলো তোলো",e:"Nongor Tolo Tolo",c:"যুদ্ধের গান",n:"জাহাজ ভাসানোর গান। যুদ্ধকালীন গানের ভাণ্ডারের অংশ।"},
+{t:"জয় জয় নবজাত বাংলাদেশ",e:"Joi Joi Nobojat Bangladesh",c:"যুদ্ধের গান",n:"নবজাত বাংলাদেশের জয়ধ্বনি।"},
+{t:"বাঁধ ভেঙে দাও",e:"Badh Bhenge Dao",c:"যুদ্ধের গান",n:"বাঁধ ভেঙে ফেলার আহ্বান।"},
+{t:"ওই পোহালো তিমির রাত্রি",e:"Oi Pohailo Timir Ratri",c:"যুদ্ধের গান",n:"অন্ধকার রাত শেষ, ভোর এসেছে। আশার গান।"},
+{t:"দুর্গমগিরি কান্তার মরু",e:"Durgomogiri Kantar Moru",c:"নজরুল",w:"কাজী নজরুল ইসলাম",n:"নজরুলের গান। দুর্গম পথ পাড়ি দেওয়ার সাহস জোগায়।"},
+{t:"বাংলার গান, বাংলার প্রাণ",e:"Banglar Gaan Banglar Praan",c:"যুদ্ধের গান",n:"বাংলার প্রাণ যে তার গানে, সেই কথার গান।"},
+{t:"আমি বাংলায় গান গাই",e:"Ami Banglay Gaan Gai",c:"যুদ্ধের পরে",n:"যুদ্ধের পরে জনপ্রিয় হয়। মুক্তিযুদ্ধের গানের তালিকায় আজও আছে।"},
+{t:"সব কটা জানালা খুলে দাও না",e:"Shob Kota Janala",c:"যুদ্ধের পরে",n:"যুদ্ধের পরে জনপ্রিয় হয়। একাত্তরের গানের সঙ্গেই মনে রাখা হয়।"},
+{t:"বাংলা দেশ",e:"Bangla Desh George Harrison",v:"FIwCNpmZ10M",c:"বিশ্বের শ্রদ্ধা",w:"জর্জ হ্যারিসন",y:1971,n:"১৯৭১-এর জুলাইয়ে ৪ ও ৫ তারিখে রেকর্ড করা দাতব্য সিঙ্গেল, কনসার্টের কয়েক দিন আগে প্রকাশিত। হ্যারিসন দুটি কনসার্টই এই গান দিয়ে শেষ করেন।"},
+{t:"কনসার্ট ফর বাংলাদেশ",e:"The Concert for Bangladesh",v:"Tby39qh9Lts",c:"বিশ্বের শ্রদ্ধা",w:"জর্জ হ্যারিসন ও রবি শঙ্কর",y:1971,n:"১৯৭১ সালের ১ আগস্ট নিউ ইয়র্কের ম্যাডিসন স্কয়ার গার্ডেনে দুটি দাতব্য কনসার্ট। হ্যারিসন, রবি শঙ্কর, বব ডিলান, রিংগো স্টার, লিয়ন রাসেল প্রমুখ গেয়েছেন। ডিসেম্বরে তিন রেকর্ডের অ্যালবাম বের হয়।"},
+{t:"বাংলা ধুন",e:"Bangla Dhun",v:"thdqmv4zIr8",c:"বিশ্বের শ্রদ্ধা",w:"রবি শঙ্কর",s:"রবি শঙ্কর, আলী আকবর খান, আল্লা রাখা, কমলা চক্রবর্তী",y:1971,n:"কনসার্ট ফর বাংলাদেশ শুরু হয়েছিল এই রাগ দিয়ে।"},
+{t:"জয় বাংলা (ইপি)",e:"Joi Bangla EP",c:"বিশ্বের শ্রদ্ধা",w:"রবি শঙ্কর",s:"রবি শঙ্কর, আলী আকবর খান, আল্লা রাখা",y:1971,n:"জর্জ হ্যারিসনের প্রযোজনায় তহবিল ও সচেতনতা বাড়ানোর জন্য প্রকাশিত ইপি।"},
+{t:"সং অব বাংলাদেশ",e:"The Song of Bangladesh Joan Baez",v:"bpqYFA-fz28",c:"বিশ্বের শ্রদ্ধা",w:"জোয়ান বায়েজ",y:1972,n:"১৯৭১-এর ২৫ মার্চ ঢাকা বিশ্ববিদ্যালয়ে ঘুমন্ত ছাত্রদের ওপর হামলা নিয়ে জোয়ান বায়েজের লেখা গান।"},
+{t:"সেপ্টেম্বর অন যশোর রোড",e:"September on Jessore Road",c:"বিশ্বের শ্রদ্ধা",w:"অ্যালেন গিন্সবার্গ",y:1971,n:"যশোর রোডের শরণার্থী সংকট নিয়ে কবির প্রতিক্রিয়া।"},
+{t:"মুক্তির গান (প্রামাণ্যচিত্র)",e:"Muktir Gaan film",c:"চলচ্চিত্র",w:"তারেক মাসুদ ও ক্যাথেরিন মাসুদ",y:1995,n:"যুদ্ধে গান ও সাংস্কৃতিক পরিচয়ের ভূমিকা নিয়ে ১৯৯৫ সালের প্রামাণ্যচিত্র। সেই সময়ের বিরল ফুটেজ দিয়ে তৈরি।"}
 ];
-const COL={"Broadcast":"#c8372d","Tagore":"#0f7a54","Nazrul":"#e8a13a","Wartime":"#3d6f8e","After the war":"#9a7a3c","International":"#b5532f","Film":"#6b6258"};
+const COL={"বেতার":"#d23a2f","রবীন্দ্রনাথ":"#0f7a54","নজরুল":"#e0a030","যুদ্ধের গান":"#3d7a9a","যুদ্ধের পরে":"#9a7a3c","বিশ্বের শ্রদ্ধা":"#b5532f","চলচ্চিত্র":"#6b7a70"};
+const ALL="সব গান";
 const $=id=>document.getElementById(id);
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const types=["All",...new Set(S.map(x=>x.c))];let cur="All",playing=-1;
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const types=[ALL,...new Set(S.map(x=>x.c))];let cur=ALL,playing=-1;
 
-/* Victory Day countdown */
+/* বিজয় দিবসের গণনা */
 (function(){const n=new Date(),y=n.getFullYear();
-  const day=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const day=new Date(y,n.getMonth(),n.getDate());
   let t=new Date(y,11,16);if(day>t)t=new Date(y+1,11,16);
   const d=Math.round((t-day)/864e5),yrs=t.getFullYear()-1971;
-  $("countdown").textContent=d===0?"Today is Victory Day · "+yrs+" years":d+(d===1?" day":" days")+" to the "+yrs+"th Victory Day";})();
+  $("countdown").textContent=d===0?"আজ মহান বিজয় দিবস · স্বাধীনতার "+bn(yrs)+" বছর":bn(yrs)+"তম বিজয় দিবসের আর "+bn(d)+" দিন বাকি";})();
 
-function tabs(){const el=$("types");el.innerHTML="";types.forEach(c=>{const b=document.createElement("button");b.className="type";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c===cur);b.onclick=()=>{cur=c;tabs();render()};el.append(b)})}
-function credits(x){return [x.w&&"Words: "+x.w,x.m&&"Music: "+x.m,x.s&&"Voice: "+x.s].filter(Boolean).join(" · ")}
+function tabs(){const el=$("types");el.innerHTML="";types.forEach(c=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c===cur);b.onclick=()=>{cur=c;tabs();render()};el.append(b)})}
+const credits=x=>[x.w&&"কথা: "+x.w,x.m&&"সুর: "+x.m,x.s&&"কণ্ঠ: "+x.s].filter(Boolean).join(" · ");
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  const list=S.map((x,i)=>({x,i})).filter(({x})=>(cur==="All"||x.c===cur)&&(!q||[x.t,x.w,x.m,x.s,x.n,x.c].join(" ").toLowerCase().includes(q)));
-  $("count").textContent="Side A · "+list.length+" of "+S.length+" tapes";
+  const list=S.map((x,i)=>({x,i})).filter(({x})=>(cur===ALL||x.c===cur)&&(!q||[x.t,x.e,x.w,x.m,x.s,x.n,x.c].join(" ").toLowerCase().includes(q)));
+  $("count").textContent="মোট "+bn(S.length)+"টির মধ্যে "+bn(list.length)+"টি গান";
   $("rack").innerHTML=list.length?list.map(({x,i})=>{
-    const act=x.v?`<button class="key" type="button" data-i="${i}" aria-label="Play ${esc(x.t)}">▶ Play</button><a class="alt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${x.v}">YouTube ↗</a>`
-      :`<a class="key" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.t+" "+(x.s||x.w||"")+" Bangladesh 1971")}">Find on YouTube ↗</a>`;
-    return `<article class="tape${i===playing?" cur":""}" style="--c:${COL[x.c]||"#c8372d"}"><div class="shell"><div class="lab"><small><span>${esc(x.c)}</span><span>${x.y||""}</span></small><h2>${esc(x.t)}</h2><p>${esc(credits(x)||"Credits vary by source")}</p></div><div class="win"><div class="reel"></div><div class="reel"></div></div></div><p class="note">${esc(x.n)}</p><div class="act">${act}</div></article>`}).join("")
-    :'<p class="empty">No tape on that frequency. Try a shorter search.</p>';
+    const act=x.v?`<button class="btn" type="button" data-i="${i}" aria-label="${esc(x.t)} চালান">▶ শুনুন</button><a class="alt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${x.v}">ইউটিউবে ↗</a>`
+      :`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.t+" "+(x.e||"")+" 1971")}">ইউটিউবে খুঁজুন ↗</a>`;
+    return `<article class="tape${i===playing?" cur":""}" style="--c:${COL[x.c]||"#d23a2f"}"><div class="shell"><div class="lab"><small><span>${esc(x.c)}</span><span>${x.y?bn(x.y):""}</span></small><h2>${esc(x.t)}</h2><p>${esc(credits(x)||"তথ্যসূত্রে নাম পাওয়া যায়নি")}</p></div><div class="win"><div class="reel"></div><div class="reel"></div></div></div><p class="note">${esc(x.n)}</p><div class="act">${act}</div></article>`}).join("")
+    :'<p class="empty">এই নামে কোনো গান পাওয়া যায়নি। অন্যভাবে লিখে দেখুন।</p>';
 }
 function load(i){
   const x=S[i];playing=i;
-  $("nowTitle").textContent=x.t;$("nowMeta").textContent=[x.c,x.y].filter(Boolean).join(" · ");
-  $("lab").style.borderTopColor=COL[x.c]||"#c8372d";
-  $("deck").classList.add("on");
+  $("nowTitle").textContent=x.t;$("nowMeta").textContent=[x.c,x.y&&bn(x.y)].filter(Boolean).join(" · ");
   const f=document.createElement("iframe");
   f.src="https://www.youtube-nocookie.com/embed/"+x.v+"?autoplay=1&rel=0";
-  f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.title="Now playing: "+x.t;
-  const s=$("screen");s.replaceChildren(f);s.classList.add("show");
-  const a=$("yt");a.href="https://www.youtube.com/watch?v="+x.v;a.hidden=false;
-  $("hint").textContent="If the picture stays black, the uploader has blocked embedding. Use Open on YouTube.";
-  render();$("deck").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.title="চলছে: "+x.t;
+  $("screen").replaceChildren(f);
+  $("yt").href="https://www.youtube.com/watch?v="+x.v;
+  $("dock").classList.add("show");document.body.classList.add("docked");
+  render();
 }
 function eject(){
-  playing=-1;$("deck").classList.remove("on");
-  $("screen").replaceChildren();$("screen").classList.remove("show");$("yt").hidden=true;
-  $("nowTitle").textContent="No tape loaded";$("nowMeta").textContent="Press play on a cassette below";
-  $("hint").textContent="Cassettes with a play key have a video loaded in the player. The rest link to a YouTube search.";
-  render();
+  playing=-1;$("screen").replaceChildren();
+  $("dock").classList.remove("show");document.body.classList.remove("docked");render();
 }
 $("rack").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)load(+b.dataset.i)});
 $("eject").addEventListener("click",eject);
